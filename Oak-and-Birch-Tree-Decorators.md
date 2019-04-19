@@ -17,7 +17,7 @@ Make sure that there is space to grow a proper tree.
 
 ### Basic checks
 
-1. Return if the origin Y is 0. This is because there is a check for a soil block below the trunk later in the code. If y is 0, there cannot possibly be a soil block below.
+1. Return if the origin Y is less than or equal to 0. This is because there is a check for a soil block below the trunk later in the code. If y is 0, there cannot possibly be a soil block below.
 2. Return if `origin Y + height + 1` added together is greater than 127. This prevents attempts at placing trees over the build height.
 3. Return if the block at `(X, Y, Z)` is not leaves or air.
 
@@ -49,7 +49,7 @@ Place the 4 levels of foliage, with each having a level that is between 0 (inclu
 3. For each block in bounds of `(X-Radius,Y,Z-Radius)` (inclusive) to `(X+Radius,Y,Z+Radius)` (inclusive):
 	1. If the block is at the corner of the selection (X+/-Radius, Z+/-Radius), perform the following check before proceeding:
 		1. Get a random integer that is either 0 or 1, using the call `Random.nextInt(2)`.
-		2. If the random integer is 1 and the it is not the top foliage level (3), then the check passes.
+		2. If the random integer is 1 and the foliage level is not the top (3), then the check passes.
 	2. If this block is a corner block and the preceding check fails, then skip this block.
 	3. If the block is an opaque cube, then skip this block.
 	4. Set the block to leaves.
